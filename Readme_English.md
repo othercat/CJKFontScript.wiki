@@ -2,6 +2,8 @@ CJKFontScript
 =============
 This repo is currently exclusive for OS X Yosemite.
 
+These scripts need **STABLE** access to GitHub Online. We will definitely not be responsible for any issues caused by your unstable access towards here.
+
 > <b>Please BE AWARE that Automatic De-Fib scripts were introduced since 2014Oct26(GMT+8),</b>
 
 > You <b>should</b> run Automatic De-Fib scripts (in `AEDKit` folder) before running installer scripts here <b>if one of the following conditions have met</b>:
@@ -12,7 +14,7 @@ This repo is currently exclusive for OS X Yosemite.
 
 > <b>De-fib Scripts matches System's Build Number (e.g.:`14D131`, etc.).</b>
 
-<b>Recent update "Seto Hiroko" tested by Shiki Suen at 2015-April-15, MST.</b><br>
+<b>Recent update "Takayanagi Akira" tested by Shiki Suen at 2015-April-17, MST.</b><br>
 Minor updates may introduced, please check commit list.
 
 Please <b>make sure your plists are FACTORIAL before</b> running these installer scripts,<br> otherwise you MAY want to run De-Fib scripts at first.
@@ -43,7 +45,7 @@ We use modified hidden font "SourceHanSansUI" separate from the Adobe's official
 //Current release is compatible with Microsoft Office 2016 and Logic Pro X.
 
 </code></pre>
-Run `sudo bash restore.sh` to restore fonts and settings from the most recent backup created by installer scripts.
+Run `sudo bash restore.sh` to restore fonts and settings from the initial backup created by installer scripts. Besides, AEDKit scripts always clean up these backups.
 
 All of these scripts here need to run with `sudo` to gain administrative permissions.
 
@@ -56,10 +58,17 @@ Please also take references from:<br><http://shikisuen.github.io/OSXCJKFontPlist
 
 Major Update History
 =============
+####2015Apr17(MST) Wave 7, Codename "Takayanagi Akira" (高柳明)####
+These updates were introduced regarding to the wave 6:
+
+1. The `restore.sh` and all of Hiragino Font Installer Scripts are now going to grab any concerned Hiragino Pro & GB Fonts from `/System/Library/Fonts/` & `~/Library/Fonts` and pull them into `/Library/Fonts/` in case of mismatching fonts. But the font filesames must match `ヒラギノ角ゴ Pro W3.otf` & `ヒラギノ角ゴ Pro W6.otf` & `Hiragino Sans GB W3.otf` & `Hiragino Sans GB W6.otf`. Otherwise, system reinstallation is recommended for dummies since we couldn't host these commercial fonts on GitHub without authorization. But, if you already have Hiragino Sans GB (W3 & W6) v3.02 and Hiragino Kaku Gothic Pro (W3 & W6) 7.11 copied from any other installed OS X Yosemite systems, you could copy them into `/Fibrary/Fonts/` folder but have to keep their file names **as is**: `ヒラギノ角ゴ Pro W3.otf` & `ヒラギノ角ゴ Pro W6.otf` & `Hiragino Sans GB W3.otf` & `Hiragino Sans GB W6.otf`, no exceptions tolerated in this case.
+
+2. Apologies for introducing "755 instead of 644" privilege changes in "Seto Hiroko" update, that is not intended. I rechecked the default necesssary privilege settings used by Apple and have found that it is still 644. In this update, all 755 privilege settings are changed into 644.
+
 ####2015Apr15(MST) Wave 6, Codename "Seto Hiroko" (瀬戸紘子)####
 These updates were introduced regarding to the wave 5:
 
-1. Based on what SAIONJI Natsume (西園寺棗) reported, the previous release of SourceHanSansUI was unable to display any glyph in certain UI elements of certain apps (incl. Microsoft Office 2016, Logic Pro X, etc.). After serious investigation, we finally found out that some UI elements in OS X are unable to show any glyph via those fonts which PostScript names begin with a decimal dot (this means that such PostScript name is hidden). Thus, we changed the PostScript names of SourceHanSansUI to make sure that they couldn't be treated as hidden fonts anymore: this could let SourceHanSansUI display properly in Microsoft Office 2016 and Logic Pro X.
+1. Based on what SAIONJI Natsume reported, the previous release of SourceHanSansUI was unable to display any glyph in certain UI elements of certain apps (incl. Microsoft Office 2016, Logic Pro X, etc.). After serious investigation, we finally found out that some UI elements in OS X are unable to show any glyph via those fonts which PostScript names begin with a decimal dot (this means that such PostScript name is hidden). Thus, we changed the PostScript names of SourceHanSansUI to make sure that they couldn't be treated as hidden fonts anymore: this could let SourceHanSansUI display properly in Microsoft Office 2016 and Logic Pro X.
 
 2. Since OS X Yosemite's stable release has already been 14D131 (10.10.3) by the time this update is pushed, all concerned files in this repo and the OSXCJKFontPlists repo has been updated, incl. AEDKit Scripts.
 
@@ -108,7 +117,7 @@ directories as working directory, this may cause serious failure of downloading 
 get their job finished.
 3. Both Installer Scripts and `restore.sh` could now backup (move) and restore ttf STHeiti fonts (from `/Library/Fonts/`) correctly.
 4. Comments are written neatly among Installer Scripts and `restore.sh`.
-5. In order to let the `restore.sh` always reads the most-recent backups, We have updated backup methods: If most-recent backups detected while running Installer Scripts, the existed most-recent backups will be renamed by adding suffix with the current time stamp.
+5. In order to let the `restore.sh` always reads the most-recent backups, We updated backup methods: If most-recent backups detected while running Installer Scripts, the existed most-recent backups will be renamed by adding suffix with the current time stamp.
 6. Both Installer Scripts and `restore.sh` will let you confirm before they perform "kill-finder + clean-font-cache + force-reboot".
 7. Safari CSS file is introduced to let Apple Safari follows system's font fallback settings.
 8. We fixed all of those "IF" syntax errors which could cause failure on copying Hiragino Fonts from `/Library/Fonts/` to System Font Folder.
